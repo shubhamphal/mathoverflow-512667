@@ -1,0 +1,196 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Equivariant Demushkin Bases, Heisenberg-Kummer Obstructions, and Normal Generation of Kummer-Cyclotomic Kernels (MathOverflow 512667)"
+  description: >-
+    Unconditional Lean 4 negative resolution of MathOverflow question 512667
+    ("Finite generation of pro-p Galois groups", posed on June 26, 2026 by
+    Ashwin Iyengar) and complete uniformizer-norm and dualizing-character
+    classification for pro-p Galois groups of p-adic fields over
+    Kummer-cyclotomic towers, accompanied by the AMS LaTeX paper in
+    paper/mathoverflow_512667.tex. For every odd prime p and every s >= 1, we
+    prove that K = Q_p(zeta_{p^s}) with uniformizer 1 - zeta_{p^s} admits no
+    Demushkin basis of G = Gal(K(p)/K) whose last d = [K : Q_p] elements
+    normally generate N_{varpi_K} = ker(G ->> Gal(K(zeta_{p^infty},
+    varpi_K^{1/p^infty})/K)), prove that N_{varpi_K} is never topologically
+    finitely generated as a subgroup for any odd p, K/Q_p with q > 1, and any
+    uniformizer varpi_K, establish the two-invariant pro-p Demushkin
+    equivariant-basis and (2g - 2) versus (2g - 1) normal-generation criteria
+    via twisted Fox calculus and central Heisenberg lifts, and deduce the sharp
+    arithmetic criterion varpi_K notin N_{K(zeta_{pq})/K}(K(zeta_{pq})^x) and
+    the (p - 1) : 1 cyclotomic uniformizer dichotomy.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+  license: "Apache-2.0"
+  homepage: "https://github.com/shubhamphal/mathoverflow-512667"
+
+classification:
+  arxiv: ["math.GR", "math.NT"]
+  msc2020: ["11S20", "12G05", "20E18", "20F05"]
+
+sources:
+  - title: "Equivariant Demushkin Bases, Heisenberg-Kummer Obstructions, and Normal Generation of Kummer-Cyclotomic Kernels in Pro-p Galois Groups of Local Fields"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/mathoverflow_512667.tex"
+    relationship: "other"
+    note: "Original negative resolution of MathOverflow 512667 via the Heisenberg-Kummer norm obstruction across all odd primes p and all s >= 1, universal non-finite topological generation of N_{varpi_K}, twisted Fox uniqueness of the Demushkin dualizing character, sharp (2g - 2) versus (2g - 1) normal-generation dichotomy, depth-k dualizing-character obstruction, and sharp local-norm and (p - 1) : 1 cyclotomic uniformizer classifications, formalized in Lean 4 with companion AMS LaTeX paper (paper/mathoverflow_512667.tex, paper/mathoverflow_512667.pdf)."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "Finite generation of pro-p Galois groups"
+    contributors:
+      - name: "Ashwin Iyengar"
+        role: "problem-proposer"
+    id: "https://mathoverflow.net/questions/512667"
+    type: "web post"
+    location: "https://mathoverflow.net/questions/512667"
+    relationship: "background"
+    note: "MathOverflow question 512667 (posed June 26, 2026 by Ashwin Iyengar), asking whether for every odd prime p, every finite extension K of Q_p of degree d containing a primitive p-th root of unity (with q = |mu_{p^infty}(K)|), and every uniformizer varpi_K of K, the Demushkin pro-p Galois group G = Gal(K(p)/K) admits topological generators x_1, ..., x_{d+2} with relator x_1^q [x_1, x_2] ... [x_{d+1}, x_{d+2}] = 1 such that x_3, ..., x_{d+2} normally generate the kernel of G ->> Gal(K(zeta_{p^infty}, varpi_K^{1/p^infty})/K)."
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "not-contacted"
+  - title: "Classification of Demushkin groups"
+    authors:
+      - "J. P. Labute"
+    type: "paper"
+    location: "Canadian Journal of Mathematics 19 (1967), 106-132 (doi:10.4153/CJM-1967-007-8)"
+    relationship: "background"
+    note: "Classical presentation and invariant theory of Demushkin pro-p groups alongside Demushkin (1961) and Serre (1962-1964), constructed and analyzed from first principles via inverse limits along the lower p-central series in Mathoverflow512667.lean."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Demuskin-Erzeugende einer elementar-abelschen p-Erweiterung"
+    authors:
+      - "U. Jannsen"
+      - "K. Wingberg"
+    type: "paper"
+    location: "Abhandlungen aus dem Mathematischen Seminar der Universitat Hamburg 52 (1982), no. 1, 29-42 (doi:10.1007/BF02941864)"
+    relationship: "background"
+    note: "Background literature on Demushkin generators, along with Sonn (1974, doi:10.1007/BF02882237), Dummit-Labute (1983, doi:10.1007/BF01388436), and Neukirch-Schmidt-Wingberg (2008, doi:10.1007/978-3-540-37889-1)."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: "Gemini multi-agent system performing arithmetic and pro-p group-theoretic proof construction, Lean 4 formalization, independent referee and comparator verification, and companion AMS LaTeX paper authoring."
+      cost:
+        wall_time: "approximately 6 hours end-to-end"
+        spend_usd: "not tracked"
+        hardware: "cloud compute"
+      prompting_notes: "Problem sourced from MathOverflow question 512667; formalized from first principles over Mathlib without sorry, decide tactic, native_decide, heartbeat overrides, or custom axioms, and audited independently."
+  spend_usd: "not tracked"
+  notes: "Human author directed problem selection, prior-art verification, and submission review; Gemini agents discovered the Heisenberg-Kummer local-norm obstruction and two-invariant equivariant Demushkin basis classification, wrote Mathoverflow512667.lean, and prepared paper/mathoverflow_512667.tex."
+
+fidelity:
+  divergences: >-
+    None. Finite extensions K of Q_p, uniformizers in the ring of integers
+    integralClosure (PadicInt.subring p) K, p-power roots-of-unity cardinality
+    q = |mu_{p^infty}(K)|, the maximal Galois pro-p extension K(p) with Krull
+    topology on Gal(K(p)/K), the Kummer-cyclotomic extension K(zeta_{p^infty},
+    varpi_K^{1/p^infty}) and its Galois kernel N_{varpi_K}, and the Labute-Serre
+    Demushkin relator x_1^q [x_1, x_2] ... [x_{d+1}, x_{d+2}] with [a, b] =
+    a^{-1} b^{-1} a b are formalized directly over Mathlib, refuting
+    MathOverflow 512667 unconditionally (mathoverflow_512667) and establishing
+    the full pro-p Demushkin and arithmetic uniformizer classification (with the
+    classical Demushkin presentation hypothesis G ~= D_p(q, d/2 + 1) stated
+    explicitly in arithmetic_demushkin_uniformizer_iff and
+    cyclotomic_demushkin_uniformizer_iff).
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: "Verified via the Lean 4 kernel and official comparator across all 16 exported theorems (zero sorry, zero decide tactic or native_decide, zero set_option or maxHeartbeats overrides, depending solely on propext, Classical.choice, and Quot.sound), independent symbolic and numerical verification of all cyclotomic uniformizer norm splits and pro-p Demushkin invariant tables, verbatim fidelity audit against MathOverflow 512667, and declaration-level alignment check against paper/mathoverflow_512667.tex."
+
+alignment:
+  namespace: "Mathoverflow512667"
+  statements:
+    - source: "Theorem 2.1 (paper/mathoverflow_512667.tex); local Kummer cardinality |K^x/(K^x)^p| = p^{d+2}"
+      lean: "Mathoverflow512667.local_kummer_rank_eq"
+      module: "Mathoverflow512667"
+      status: "proved"
+      note: "Proves Nat.card (K^x / (K^x)^p) = p^([K : Q_p] + 2) for every odd prime p and finite extension K/Q_p with pPowerRootsCard p K > 1."
+    - source: "Theorem 2.2 (paper/mathoverflow_512667.tex); Heisenberg-Kummer Galois embedding and local norm criterion"
+      lean: "Mathoverflow512667.heisenberg_kummer_iff_isNorm"
+      module: "Mathoverflow512667"
+      status: "proved"
+      note: "Characterizes central-kernel HeisenbergFp p Galois lifts over a cyclic Kummer-cyclotomic extension via the local norm condition b in N_{K(xi)/K}(K(xi)^x)."
+    - source: "Theorem 3.2 (paper/mathoverflow_512667.tex); unit norm group N_{Q_p(zeta_{p^m})/Q_p}(O^x) = 1 + p^m Z_p"
+      lean: "Mathoverflow512667.cyclotomic_padic_unit_norm_eq"
+      module: "Mathoverflow512667"
+      status: "proved"
+      note: "Proves that on K = Q_p(zeta_{p^{s+1}}) (odd p, s >= 0), the integral unit norms to Q_p are precisely the principal units congruent to 1 modulo p^{s+1}."
+    - source: "Theorem 3.3 (paper/mathoverflow_512667.tex); cyclotomic uniformizer norm criterion and (p - 1) : 1 split"
+      lean: "Mathoverflow512667.cyclotomic_uniformizer_norm_dichotomy"
+      module: "Mathoverflow512667"
+      status: "proved"
+      note: "Proves 1 - zeta_{p^s} is always a norm from Q_p(zeta_{p^{s+1}}) and that among varpi_c = (1 + c p)(1 - zeta_{p^s}) (0 <= c < p), c = 0 is a norm while all p - 1 nonzero classes are non-norms."
+    - source: "Theorem 4.1 (paper/mathoverflow_512667.tex); Kummer-cyclotomic Galois group structure Z_p rtimes (1 + q Z_p)"
+      lean: "Mathoverflow512667.kummer_galois_structure"
+      module: "Mathoverflow512667"
+      status: "proved"
+      note: "Establishes kummerExt p K varpi <= maxProPExt p K, normality over K, and a topological group isomorphism Gal(kummerExt p K varpi / K) ~= ZpSemidirect p q."
+    - source: "Theorem 1.2 and Theorem 4.3 (paper/mathoverflow_512667.tex); Heisenberg obstruction for norm uniformizers"
+      lean: "Mathoverflow512667.norm_uniformizer_heisenberg_obstruction"
+      module: "Mathoverflow512667"
+      status: "proved"
+      note: "Proves that whenever a uniformizer varpi of K is a norm from K(zeta_{pq}), kummerKer p K varpi is not topologically normally generated by d elements and no equivariant Demushkin basis exists."
+    - source: "Theorem 1.3 and Theorem 4.4 (paper/mathoverflow_512667.tex); universal non-finite topological generation of N_{varpi_K}"
+      lean: "Mathoverflow512667.kummer_kernel_not_topologically_fg"
+      module: "Mathoverflow512667"
+      status: "proved"
+      note: "Proves that kummerKer p K varpi is never topologically finitely generated as a subgroup of Gal(K(p)/K) for any odd prime p, K/Q_p with q > 1, and any uniformizer varpi."
+    - source: "Theorem 1.1 and Theorem 4.5 (paper/mathoverflow_512667.tex); infinite cyclotomic counterexample family Q_p(zeta_{p^s})"
+      lean: "Mathoverflow512667.cyclotomic_padic_counterexample"
+      module: "Mathoverflow512667"
+      status: "proved"
+      note: "Constructs for every odd prime p and every s >= 1 the cyclotomic field K = Q_p(zeta_{p^s}) with uniformizer 1 - zeta_{p^s}, blocking d-element normal generation and equivariant Demushkin bases."
+    - source: "Theorem 1.1 (paper/mathoverflow_512667.tex); unconditional negative resolution of MathOverflow question 512667"
+      lean: "Mathoverflow512667.mathoverflow_512667"
+      module: "Mathoverflow512667"
+      status: "proved"
+      note: "Refutes MathOverflow question 512667 by exhibiting an odd prime p, a finite extension K of Q_p with q > 1, and a uniformizer varpi of K admitting no equivariant Demushkin generating tuple."
+    - source: "Theorem 5.1 (paper/mathoverflow_512667.tex); twisted Fox uniqueness and automorphism invariance of dualizingChar"
+      lean: "Mathoverflow512667.dualizingChar_unique"
+      module: "Mathoverflow512667"
+      status: "proved"
+      note: "Proves dualizingChar p q g assumes the canonical values on every Demushkin basis of DemushkinGroup p q g and is invariant under all topological group automorphisms."
+    - source: "Theorem 1.4 and Theorem 5.2 (paper/mathoverflow_512667.tex); sharp (2g - 2) versus (2g - 1) normal-generation dichotomy"
+      lean: "Mathoverflow512667.normal_gen_demushkin_kernel_dichotomy"
+      module: "Mathoverflow512667"
+      status: "proved"
+      note: "Proves for every continuous surjection D_p(q, g) ->> D_p(q, 1) (odd p, q = p^s, g >= 2) that ker pi is topologically normally generated by 2g - 2 elements iff no central Heisenberg lift exists, and by 2g - 1 elements when a lift exists."
+    - source: "Theorem 1.5 and Theorem 5.3 (paper/mathoverflow_512667.tex); complete two-invariant equivariant Demushkin basis criterion"
+      lean: "Mathoverflow512667.equivariant_demushkin_basis_iff"
+      module: "Mathoverflow512667"
+      status: "proved"
+      note: "Proves a continuous surjection pi : D_p(q, g) ->> D_p(q, 1) admits an equivariant Demushkin basis iff no central Heisenberg lift exists and chi_{q,1} circ pi = chi_{q,g}."
+    - source: "Theorem 6.1 (paper/mathoverflow_512667.tex); depth-k dualizing-character obstruction for all k >= 1"
+      lean: "Mathoverflow512667.depth_k_dualizing_obstruction"
+      module: "Mathoverflow512667"
+      status: "proved"
+      note: "Constructs for every odd prime p, s >= 1, g >= 2, and k >= 1 continuous surjections D_p(q, g) ->> D_p(q, 1) whose kernel requires only 2g - 2 normal generators yet fails dualizing-character compatibility at exact depth k."
+    - source: "Theorem 6.3 (paper/mathoverflow_512667.tex); cyclotomic-compatible isomorphism G'_{varpi_K} ~= D_p(q, 1)"
+      lean: "Mathoverflow512667.kummer_galois_iso_demushkin2"
+      module: "Mathoverflow512667"
+      status: "proved"
+      note: "Constructs a topological group isomorphism Gal(kummerExt p K varpi / K) ~= DemushkinGroup p q 1 matching dualizingChar p q 1 with the cyclotomic character."
+    - source: "Theorem 1.6(1) (paper/mathoverflow_512667.tex); sharp arithmetic uniformizer classification for equivariant Demushkin bases"
+      lean: "Mathoverflow512667.arithmetic_demushkin_uniformizer_iff"
+      module: "Mathoverflow512667"
+      status: "proved"
+      note: "Proves under a cyclotomic-compatible Demushkin presentation G ~= D_p(q, d/2 + 1) that HasEquivariantDemushkinBasis holds iff N_{varpi_K} is d-normally generated iff varpi is not a norm from K(zeta_{pq}), with minimum normal-generator count d + 1 otherwise."
+    - source: "Theorem 1.6(2) (paper/mathoverflow_512667.tex); sharp cyclotomic uniformizer classification and (p - 1) : 1 split"
+      lean: "Mathoverflow512667.cyclotomic_demushkin_uniformizer_iff"
+      module: "Mathoverflow512667"
+      status: "proved"
+      note: "Specializes the arithmetic classification to K = Q_p(zeta_{p^s}) for every odd prime p and every s >= 1, proving N_{K/Q_p}(varpi) notin p (1 + p^{s+1} Z_p) characterizes equivariant Demushkin bases and yields the (p - 1) : 1 family split."
+
+acknowledgements: "Built with Lean 4 and Mathlib by the mathlib community. Open problem sourced from MathOverflow question 512667 (Ashwin Iyengar, June 26, 2026)."

@@ -1,0 +1,28 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Mathoverflow512667.local_kummer_rank_eq",
+    "Mathoverflow512667.heisenberg_kummer_iff_isNorm",
+    "Mathoverflow512667.cyclotomic_padic_unit_norm_eq",
+    "Mathoverflow512667.cyclotomic_uniformizer_norm_dichotomy",
+    "Mathoverflow512667.kummer_galois_structure",
+    "Mathoverflow512667.norm_uniformizer_heisenberg_obstruction",
+    "Mathoverflow512667.kummer_kernel_not_topologically_fg",
+    "Mathoverflow512667.cyclotomic_padic_counterexample",
+    "Mathoverflow512667.mathoverflow_512667",
+    "Mathoverflow512667.dualizingChar_unique",
+    "Mathoverflow512667.normal_gen_demushkin_kernel_dichotomy",
+    "Mathoverflow512667.equivariant_demushkin_basis_iff",
+    "Mathoverflow512667.depth_k_dualizing_obstruction",
+    "Mathoverflow512667.kummer_galois_iso_demushkin2",
+    "Mathoverflow512667.arithmetic_demushkin_uniformizer_iff",
+    "Mathoverflow512667.cyclotomic_demushkin_uniformizer_iff"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
