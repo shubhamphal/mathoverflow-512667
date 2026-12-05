@@ -6,6 +6,7 @@ public import Mathlib.NumberTheory.Padics.RingHoms
 public import Mathlib.RingTheory.Polynomial.Eisenstein.IsIntegral
 
 @[expose] public section
+set_option maxSynthPendingDepth 3
 
 namespace Mathoverflow512667
 
