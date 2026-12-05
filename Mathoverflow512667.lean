@@ -7227,16 +7227,14 @@ theorem kummer_galois_iso_demushkin2 (p : ℕ) [hp : Fact p.Prime] (hodd : Odd p
               ((dualizingChar p (pPowerRootsCard p K) 1 (ιH σ)).1 - (u : ℤ_[p])) ∧
             σ η = η ^ u := by
   obtain ⟨s, hs, hqe, hqf, _, _, _, _, iso, _, hc⟩ := x4d p hodd K hq hϖ
-  let ep : {e : DemushkinGroup p (pPowerRootsCard p K) 1 ≃ₜ*
-      ZpSemidirect p (pPowerRootsCard p K) //
+  let ep : {e : DemushkinGroup p (pPowerRootsCard p K) 1 ≃ₜ* ZpSemidirect p (pPowerRootsCard p K) //
       ∀ x, (e x).2 = dualizingChar p (pPowerRootsCard p K) 1 x} := by
     generalize pPowerRootsCard p K = q at hqe hqf ⊢; subst hqe; exact x60 p hodd hs
   exact ⟨hqf, iso.trans ep.1.symm, fun σ m η h => let ⟨u, d, a⟩ := hc m σ η h
     ⟨u, by change _ ∣ ((dualizingChar p _ 1 (ep.1.symm _)).1 - _); rwa [← ep.2,
       ep.1.apply_symm_apply], a⟩⟩
-private lemma q32 {K Ω : Type*} [Field K] [Field Ω] [Algebra K Ω]
-    {M : IntermediateField K Ω} [IsGalois K M] (V : Subgroup (M ≃ₐ[K] M)) [hV : V.Normal]
-    (ho : IsOpen (V : Set (M ≃ₐ[K] M))) :
+private lemma q32 {K Ω : Type*} [Field K] [Field Ω] [Algebra K Ω] {M : IntermediateField K Ω}
+    [IsGalois K M] (V : Subgroup (M ≃ₐ[K] M)) [hV : V.Normal] (ho : IsOpen (V : Set (M ≃ₐ[K] M))) :
     FiniteDimensional K (fixedField V) ∧ Normal K (fixedField V) ∧
       FiniteDimensional K ((fixedField V).map M.val) ∧ Normal K ((fixedField V).map M.val) ∧
       (fixedField V).fixingSubgroup = V := by
@@ -7247,18 +7245,14 @@ private lemma q32 {K Ω : Type*} [Field K] [Field Ω] [Algebra K Ω]
   let e := (fixedField V).equivMap M.val
   exact ⟨inferInstance, inferInstance, Module.Finite.equiv e.toLinearEquiv, .of_algEquiv e, hfx⟩
 private lemma s7_tKer {p q g : ℕ} [Fact p.Prime] [Fact (p ∣ q)] (hg : 2 ≤ g)
-    (π : DemushkinGroup p q g →* DemushkinGroup p q 1) (hπc : Continuous π)
-    (x : Fin (2 * g) → DemushkinGroup p q g)
-    (hxt : (Subgroup.closure (Set.range x)).topologicalClosure = ⊤)
-    (hxr : demushkinRelator q (2 * g - 2) (fun i => x (i.cast (by omega))) = 1)
-    (hx0 : π (x ⟨0, by omega⟩) = demushkinGen p q 1 0)
-    (hx1 : π (x ⟨1, by omega⟩) = demushkinGen p q 1 1)
-    (hxk : ∀ j : Fin (2 * g), 2 ≤ j.1 → π (x j) = 1) :
-    (((Subgroup.normalClosure (Set.range fun i : Fin (2 * g - 2) =>
-      x ⟨i.1 + 2, by omega⟩)).topologicalClosure : Subgroup _) : Set _) =
+    (π : DemushkinGroup p q g →* DemushkinGroup p q 1) (hπc : Continuous π) (x : Fin (2 * g) →
+      DemushkinGroup p q g) (hxt : (Subgroup.closure (Set.range x)).topologicalClosure = ⊤)
+    (hxr : demushkinRelator q (2 * g - 2) (fun i => x (i.cast (by omega))) = 1) (hx0 :
+      π (x ⟨0, by omega⟩) = demushkinGen p q 1 0) (hx1 : π (x ⟨1, by omega⟩) = demushkinGen p q 1 1)
+    (hxk : ∀ j : Fin (2 * g), 2 ≤ j.1 → π (x j) = 1) : (((Subgroup.normalClosure (Set.range fun
+      i : Fin (2 * g - 2) => x ⟨i.1 + 2, by omega⟩)).topologicalClosure : Subgroup _) : Set _) =
       (π.ker : Set (DemushkinGroup p q g)) := by
-  have h0g : 0 < 2 * g := by omega
-  have h1g : 1 < 2 * g := by omega
+  have h0g : 0 < 2 * g := by omega; have h1g : 1 < 2 * g := by omega
   let N := (Subgroup.normalClosure (Set.range fun i : Fin (2 * g - 2) =>
     x ⟨i.1 + 2, by omega⟩)).topologicalClosure
   have : N.Normal := is_normal_topologicalClosure _
@@ -7266,11 +7260,9 @@ private lemma s7_tKer {p q g : ℕ} [Fact p.Prime] [Fact (p ∣ q)] (hg : 2 ≤ 
   have hle : N ≤ π.ker := closure_minimal (normalClosure_le_normal (by
     rintro _ ⟨i, rfl⟩; exact hxk _ (by dsimp; omega))) (isClosed_singleton.preimage hπc)
   refine Set.Subset.antisymm hle fun z hz => ?_
-  obtain ⟨w0, hw0⟩ := dMk_s p q g (x ⟨0, h0g⟩)
-  obtain ⟨w1, hw1⟩ := dMk_s p q g (x ⟨1, h1g⟩)
+  obtain ⟨w0, hw0⟩ := dMk_s p q g (x ⟨0, h0g⟩); obtain ⟨w1, hw1⟩ := dMk_s p q g (x ⟨1, h1g⟩)
   let ψ := (mk' N).comp ((demushkinMk p q g).comp (fpLft ![w0, w1]))
-  have hψc : Continuous ψ :=
-    continuous_quot_mk.comp ((dMk_c p q g).comp (fpL_c _))
+  have hψc : Continuous ψ := continuous_quot_mk.comp ((dMk_c p q g).comp (fpL_c _))
   have ht (j : Fin (2 * g)) (hj : 2 ≤ j.1) : mk' N (x j) = 1 := (eq_one_iff _).mpr
     (_root_.subset_closure (subset_normalClosure
       ⟨⟨j.1 - 2, by omega⟩, congrArg x (Fin.ext (by dsimp; omega))⟩))
@@ -7283,9 +7275,8 @@ private lemma s7_tKer {p q g : ℕ} [Fact p.Prime] [Fact (p ∣ q)] (hg : 2 ≤ 
       exact (q31 (mk' N) (by omega) x fun r _ _ => by
         rw [ht ⟨2 * r, by omega⟩ (by dsimp; omega)]; simp [groupComm]).symm.trans
         ((congrArg (mk' N) hxr).trans (map_one _)))
-  let σ := pr_02 (p := p) (q := q) (g := 1) ψ hψc hrl
+  let σ := pr_02 (p := p) (q := q) (g := 1) ψ hψc hrl; let πb := QuotientGroup.lift N π hle
   have hσc : Continuous σ := pr_19 (p := p) (q := q) (g := 1) ψ hψc hrl
-  let πb := QuotientGroup.lift N π hle
   have hrt : ∀ a, πb (σ a) = a := q22 (P := fun a => πb (σ a) = a)
     (isClosed_eq ((continuous_coinduced_dom.mpr hπc : Continuous πb).comp hσc) continuous_id)
     (fun j => by fin_cases j <;> [exact (congrArg πb (hψ 0)).trans hx0;
@@ -7368,47 +7359,61 @@ private lemma x91a (p : ℕ) [hp : Fact p.Prime] {K Ω : Type*} [Field K] [CharZ
     IsGalois.card_aut_eq_finrank, IntermediateField.finrank_bot, one_mul, Nat.card_pi]
   simp only [Nat.card_congr Multiplicative.toAdd, Nat.card_zmod, Finset.prod_const,
     Finset.card_univ, Fintype.card_fin]
-private lemma x91 (p : ℕ) [hp : Fact p.Prime] (hodd : Odd p) {s : ℕ} (hs : 1 ≤ s)
-    (K : Type*) [Field K] [CharZero K] [Algebra ℚ_[p] K] [FiniteDimensional ℚ_[p] K]
-    {q : ℕ} [Fact (p ∣ q)] (hqe : q = p ^ s)
-    {ζ ζ0 : K} (hζ : IsPrimitiveRoot ζ q) (hζ0p : IsPrimitiveRoot ζ0 (p ^ s))
-    (hζ0np : ∀ y : K, y ^ p ≠ ζ0) {Ω : Type*} [Field Ω] [Algebra K Ω] [IsAlgClosed Ω]
-    {ξ : Ω} (hξ : ξ ^ p = algebraMap K Ω ζ) {ϖ : K} (hϖ : IsUniformizer p K ϖ)
-    {M Ki : IntermediateField K Ω} [Normal K M] [Normal K Ki] (hkle : Ki ≤ M)
-    (hξK : ξ ∈ Ki) (hwK : ∀ w : Ω, w ^ p = algebraMap K Ω ϖ → w ∈ Ki)
-    (isoK : (Ki ≃ₐ[K] Ki) ≃ₜ* ZpSemidirect p q)
-    (ψG : (M ≃ₐ[K] M) →* HeisenbergFp p) (hψGc : Continuous ψG) (hψGs : Function.Surjective ψG)
-    (hψGk : ∀ σ : M ≃ₐ[K] M, (∀ α : M, α.1 ∈ Ki → σ α = α) → ψG σ ∈ heisenbergCenter p) :
-    ∃ y : IntermediateField.adjoin K ({ξ} : Set Ω), y ≠ 0 ∧ Algebra.norm K y = ϖ := by
-  let G := (M ≃ₐ[K] M); have : IsGalois K M := .mk; have _ : IsGalois K Ki := .mk
-  have hζs : IsPrimitiveRoot ζ (p ^ s) := hqe ▸ hζ
-  have hζ1 : IsPrimitiveRoot (ζ ^ p ^ (s - 1)) p := w0b hp.out hs hζs
-  let U := ψG.ker; have hUo : IsOpen (U : Set G) := (isOpen_discrete ({1} : Set _)).preimage hψGc
-  obtain ⟨_, hEn, hEf', hEn', _⟩ := q32 U hUo; have _ := hEn
-  set EM := fixedField U; let E := EM.map M.val; let eE := EM.equivMap M.val
+private lemma x91c (p : ℕ) [Fact p.Prime] (ho : Odd p) {s : ℕ} (hs : 1 ≤ s) {K Ω : Type*}
+    [Field K] [CharZero K] [Field Ω] [Algebra K Ω] {Ki : IntermediateField K Ω} [IsGalois K Ki]
+    {q : ℕ} [Fact (p ∣ q)] (hqe : q = p ^ s) (i : (Ki ≃ₐ[K] Ki) ≃ₜ* ZpSemidirect p q)
+    (L0 L : IntermediateField K Ω) [FiniteDimensional K L0] [Normal K L0]
+    [FiniteDimensional K L] [Normal K L] (h0 : L0 ≤ Ki) (hL : L ≤ Ki)
+    (h0d : Module.finrank K L0 = p ^ 2) (hLd : Module.finrank K L = p ^ 2)
+    (h0e : ∀ τ : L0 ≃ₐ[K] L0, τ ^ p = 1) (hLe : ∀ τ : L ≃ₐ[K] L, τ ^ p = 1) : L = L0 := by
+  let J := L0 ⊔ L; have _ : FiniteDimensional K J := inferInstance
+  have : Normal K J := @IntermediateField.normal_sup K Ω _ _ _ L0 L inferInstance inferInstance
+  have : IsGalois K J := .mk; have := Module.Free.of_divisionRing K J
+  have := Module.Free.of_divisionRing K L0; have := Module.Free.of_divisionRing K L
+  have hJexp (τ : J ≃ₐ[K] J) : τ ^ p = 1 := by
+    have hf (F : IntermediateField K Ω) [Normal K F] (h : F ≤ J)
+        (he : ∀ g : F ≃ₐ[K] F, g ^ p = 1) : F ≤ (fixedField (zpowers (τ ^ p))).map J.val :=
+      fun t ht => ⟨⟨t, h ht⟩, fun ⟨_, hg⟩ => by
+        let _ : Algebra F J := (inclusion h).toRingHom.toAlgebra
+        have : IsScalarTower K F J := .of_algebraMap_eq fun _ => rfl
+        obtain ⟨k, rfl⟩ := mem_zpowers_iff.mp hg
+        have c := (AlgEquiv.restrictNormal_commutes ((τ ^ p) ^ k) F ⟨t, ht⟩).symm
+        rwa [show AlgEquiv.restrictNormal ((τ ^ p) ^ k) F = 1 by
+          change AlgEquiv.restrictNormalHom F _ = 1; rw [map_zpow, map_pow, he, one_zpow]] at c,
+        rfl⟩
+    refine AlgEquiv.ext fun x => ?_
+    obtain ⟨_, hy, e⟩ := sup_le (hf L0 le_sup_left h0e) (hf L le_sup_right hLe) x.2
+    exact Subtype.ext e ▸ hy ⟨τ ^ p, mem_zpowers _⟩
+  have hJKi : J ≤ Ki := sup_le h0 hL; let JK := (⊤ : IntermediateField K J).map (inclusion hJKi)
+  let ej := IntermediateField.topEquiv.symm.trans ((⊤ : IntermediateField K J).equivMap
+    (inclusion hJKi))
+  have : FiniteDimensional K JK := Module.Finite.equiv ej.toLinearEquiv
+  have : Normal K JK := .of_algEquiv ej; have hJle : Module.finrank K J ≤ p ^ 2 := by
+    rw [← IsGalois.card_aut_eq_finrank, Nat.card_congr ej.autCongr.toEquiv]
+    exact x91b p ho hs hqe i JK fun τ => ej.symm.autCongr.injective (by rw[map_pow,map_one,hJexp])
+  have hL0J : L0 = J := eq_of_le_of_finrank_eq le_sup_left (le_antisymm
+    (LinearMap.finrank_le_finrank_of_injective (f := (inclusion (le_sup_left : L0 ≤ J)).toLinearMap)
+      (inclusion (le_sup_left : L0 ≤ J)).injective) (h0d ▸ hJle))
+  exact eq_of_le_of_finrank_eq (le_sup_right.trans hL0J.symm.le) (hLd.trans h0d.symm)
+private lemma x91d (p : ℕ) [hp : Fact p.Prime] (ho : Odd p) {K Ω : Type*} [Field K] [CharZero K]
+    [Field Ω] [Algebra K Ω] {M : IntermediateField K Ω} [IsGalois K M]
+    (ψG : (M ≃ₐ[K] M) →* HeisenbergFp p) (hψGc : Continuous ψG) (hψGs : Function.Surjective ψG) :
+    let qZ := (mk' (heisenbergCenter p)).comp ψG; let L0 := (fixedField qZ.ker).map M.val
+    FiniteDimensional K L0 ∧ Normal K L0 ∧ Module.finrank K L0 = p ^ 2 ∧
+      (∀ τ : L0 ≃ₐ[K] L0, τ ^ p = 1) ∧ (fixedField qZ.ker).fixingSubgroup = qZ.ker := by
   let qZ := (mk' (heisenbergCenter p)).comp ψG
-  have h0o : IsOpen (qZ.ker : Set G) := (show (qZ.ker : Set G) =
+  have h0o : IsOpen (qZ.ker : Set (M ≃ₐ[K] M)) := (show (qZ.ker : Set (M ≃ₐ[K] M)) =
     ψG ⁻¹' (heisenbergCenter p : Set _) from Set.ext fun _ => eq_one_iff _) ▸
     (isOpen_discrete _).preimage hψGc
   obtain ⟨h0f, h0n, h0f', h0n', h0fx⟩ := q32 qZ.ker h0o
   have _ := h0f; have _ := h0n; have _ := h0f'; have _ := h0n'
-  set L0M := fixedField qZ.ker; let L0 := L0M.map M.val; let e0 := L0M.equivMap M.val
-  have hUW : U ≤ qZ.ker := fun _ h => (eq_one_iff _).mpr ((show ψG _ = 1 from h) ▸ one_mem _)
-  have hL0Ki : L0 ≤ Ki := by
-    let inc : Ki →ₐ[K] M := inclusion hkle; let _ : Algebra Ki M := inc.toRingHom.toAlgebra
-    have : IsScalarTower K Ki M := .of_algebraMap_eq fun _ => rfl; rintro _ ⟨x, hx, rfl⟩
-    obtain ⟨y, _, rfl⟩ : x ∈ (⊤ : IntermediateField K Ki).map inc :=
-      InfiniteGalois.fixedField_fixingSubgroup ((⊤ : IntermediateField K Ki).map inc) ▸
-        fun ⟨σ, hσ⟩ => hx ⟨σ, (eq_one_iff _).mpr
-          (hψGk σ fun α hα => hσ ⟨_, ⟨α.1, hα⟩, trivial, rfl⟩)⟩
-    exact y.2
+  let L0M := fixedField qZ.ker; let L0 := L0M.map M.val; let e0 := L0M.equivMap M.val
   let aut0 := (InfiniteGalois.normalAutEquivQuotient ⟨qZ.ker, qZ.ker.isClosed_of_isOpen h0o⟩).symm
   have h0deg : Module.finrank K L0 = p ^ 2 := by
-    have : IsGalois K L0M := .mk
-    have := Module.Free.of_divisionRing K L0M; have := Module.Free.of_divisionRing K L0
+    have : IsGalois K L0M := .mk; have := Module.Free.of_divisionRing K L0M
+    have := Module.Free.of_divisionRing K L0; have hm := card_mul_index (heisenbergCenter p)
     rw [← e0.toLinearEquiv.finrank_eq, ← IsGalois.card_aut_eq_finrank, Nat.card_congr aut0.toEquiv,
       Nat.card_congr (quotientKerEquivOfSurjective qZ ((mk'_surjective _).comp hψGs)).toEquiv]
-    have hm := card_mul_index (heisenbergCenter p)
     have hc : Nat.card (heisenbergCenter p) = p := (Nat.card_congr
       ⟨fun x => x.1.2.2, fun c => ⟨(0, 0, c), rfl, rfl⟩,
         fun ⟨_, a, b⟩ => Subtype.ext (Prod.ext a.symm (Prod.ext b.symm rfl)), fun _ => rfl⟩).trans
@@ -7417,7 +7422,35 @@ private lemma x91 (p : ℕ) [hp : Fact p.Prime] (hodd : Odd p) {s : ℕ} (hs : 1
   have h0exp (τ : L0 ≃ₐ[K] L0) : τ ^ p = 1 := (e0.symm.autCongr.trans aut0).injective (by
     obtain ⟨σ, hσ⟩ := mk_surjective ((e0.symm.autCongr.trans aut0) τ)
     rw [map_pow, map_one, ← hσ, ← mk_pow, eq_one_iff]; exact (eq_one_iff _).mpr
-      (by rw [map_pow, hFp_p p hodd]; exact one_mem _))
+      (by rw [map_pow, hFp_p p ho]; exact one_mem _))
+  exact ⟨h0f', h0n', h0deg, h0exp, h0fx⟩
+private lemma x91 (p : ℕ) [hp : Fact p.Prime] (hodd : Odd p) {s : ℕ} (hs : 1 ≤ s) (K : Type*)
+    [Field K] [CharZero K] [Algebra ℚ_[p] K] [FiniteDimensional ℚ_[p] K] {q : ℕ} [Fact (p ∣ q)]
+    (hqe : q = p ^ s) {ζ ζ0 : K} (hζ : IsPrimitiveRoot ζ q) (hζ0p : IsPrimitiveRoot ζ0 (p ^ s))
+    (hζ0np : ∀ y : K, y ^ p ≠ ζ0) {Ω : Type*} [Field Ω] [Algebra K Ω] [IsAlgClosed Ω] {ξ : Ω}
+    (hξ : ξ ^ p = algebraMap K Ω ζ) {ϖ:K} (hϖ : IsUniformizer p K ϖ) {M Ki : IntermediateField K Ω}
+    [Normal K M] [Normal K Ki] (hkle : Ki ≤ M) (hξK : ξ ∈ Ki) (hwK : ∀ w : Ω,
+      w ^ p = algebraMap K Ω ϖ → w ∈ Ki) (isoK : (Ki ≃ₐ[K] Ki) ≃ₜ* ZpSemidirect p q)
+    (ψG : (M ≃ₐ[K] M) →* HeisenbergFp p) (hψGc : Continuous ψG) (hψGs : Function.Surjective ψG)
+    (hψGk : ∀ σ : M ≃ₐ[K] M, (∀ α : M, α.1 ∈ Ki → σ α = α) → ψG σ ∈ heisenbergCenter p) :
+    ∃ y : IntermediateField.adjoin K ({ξ} : Set Ω), y ≠ 0 ∧ Algebra.norm K y = ϖ := by
+  let G := (M ≃ₐ[K] M); have : IsGalois K M := .mk; have _ : IsGalois K Ki := .mk
+  have hζs : IsPrimitiveRoot ζ (p ^ s) := hqe ▸ hζ
+  have hζ1 : IsPrimitiveRoot (ζ ^ p ^ (s - 1)) p := w0b hp.out hs hζs
+  let U := ψG.ker; have hUo : IsOpen (U : Set G) := (isOpen_discrete ({1} : Set _)).preimage hψGc
+  obtain ⟨_, hEn, hEf', hEn', _⟩ := q32 U hUo; have _ := hEn
+  let EM := fixedField U; let E := EM.map M.val; let eE := EM.equivMap M.val
+  let qZ := (mk' (heisenbergCenter p)).comp ψG; let L0 := (fixedField qZ.ker).map M.val
+  obtain ⟨h0f', h0n', h0deg, h0exp, h0fx⟩ := x91d p hodd ψG hψGc hψGs
+  have _ := h0f'; have _ := h0n'; have hL0Ki : L0 ≤ Ki := by
+    let inc : Ki →ₐ[K] M := inclusion hkle; let _ : Algebra Ki M := inc.toRingHom.toAlgebra
+    have : IsScalarTower K Ki M := .of_algebraMap_eq fun _ => rfl; rintro _ ⟨x, hx, rfl⟩
+    obtain ⟨y, _, rfl⟩ : x ∈ (⊤ : IntermediateField K Ki).map inc :=
+      InfiniteGalois.fixedField_fixingSubgroup ((⊤ : IntermediateField K Ki).map inc) ▸
+        fun ⟨σ, hσ⟩ => hx ⟨σ, (eq_one_iff _).mpr
+          (hψGk σ fun α hα => hσ ⟨_, ⟨α.1, hα⟩, trivial, rfl⟩)⟩
+    exact y.2
+  have hUW : U ≤ qZ.ker := fun _ h => (eq_one_iff _).mpr ((show ψG _ = 1 from h) ▸ one_mem _)
   obtain ⟨w, hw⟩ := exists_pow_nat_eq (algebraMap K Ω ϖ) hp.out.pos
   obtain ⟨hϖ0, hϖ1⟩ := (q14 p K ϖ).mp hϖ; have hζ0 := hζs.ne_zero (pow_ne_zero s hp.out.ne_zero)
   have hζv r : q00 p K (ζ ^ r) = 0 :=
@@ -7435,48 +7468,15 @@ private lemma x91 (p : ℕ) [hp : Fact p.Prime] (hodd : Odd p) {s : ℕ} (hs : 1
     exact (Int.le_of_dvd one_pos ⟨_, hv.symm⟩).not_gt (by exact_mod_cast hp.out.one_lt)
   let L : IntermediateField K Ω := adjoin K ({ξ, w} : Set Ω)
   obtain ⟨hLf, hLn, hLdeg, hLexp⟩ := x91a p hζ1 hζ0 hζv hζnp hϖ0 hϖ1 hξ hw
-  have _ := hLf; have _ := hLn; let J := L0 ⊔ L; have _ : FiniteDimensional K J := inferInstance
-  have : Normal K J := @IntermediateField.normal_sup K Ω _ _ _ L0 L inferInstance inferInstance
-  have : IsGalois K J := .mk; have := Module.Free.of_divisionRing K J
-  have := Module.Free.of_divisionRing K L0; have := Module.Free.of_divisionRing K L
-  have hJexp (τ : J ≃ₐ[K] J) : τ ^ p = 1 := by
-    have hf (F : IntermediateField K Ω) [Normal K F] (h : F ≤ J)
-        (he : ∀ g : F ≃ₐ[K] F, g ^ p = 1) : F ≤ (fixedField (zpowers (τ ^ p))).map J.val :=
-      fun t ht => ⟨⟨t, h ht⟩, fun ⟨_, hg⟩ => by
-        let _ : Algebra F J := (inclusion h).toRingHom.toAlgebra
-        have : IsScalarTower K F J := .of_algebraMap_eq fun _ => rfl
-        obtain ⟨k, rfl⟩ := mem_zpowers_iff.mp hg
-        have c := (AlgEquiv.restrictNormal_commutes ((τ ^ p) ^ k) F ⟨t, ht⟩).symm
-        rwa [show AlgEquiv.restrictNormal ((τ ^ p) ^ k) F = 1 by
-          change AlgEquiv.restrictNormalHom F _ = 1; rw [map_zpow, map_pow, he, one_zpow]] at c,
-        rfl⟩
-    refine AlgEquiv.ext fun x => ?_
-    obtain ⟨_, hy, e⟩ := sup_le (hf L0 le_sup_left h0exp) (hf L le_sup_right hLexp) x.2
-    exact Subtype.ext e ▸ hy ⟨τ ^ p, mem_zpowers _⟩
-  have hJKi : J ≤ Ki := sup_le hL0Ki (adjoin_le_iff.mpr fun _ h =>
-    h.elim (· ▸ hξK) fun e => (Set.mem_singleton_iff.mp e).symm ▸ hwK _ hw)
-  let JK := (⊤ : IntermediateField K J).map (inclusion hJKi)
-  let ej := IntermediateField.topEquiv.symm.trans ((⊤ : IntermediateField K J).equivMap
-    (inclusion hJKi))
-  have : FiniteDimensional K JK := Module.Finite.equiv ej.toLinearEquiv
-  have : Normal K JK := .of_algEquiv ej
-  have hJle : Module.finrank K J ≤ p ^ 2 := by
-    rw [← IsGalois.card_aut_eq_finrank, Nat.card_congr ej.autCongr.toEquiv]
-    exact x91b p hodd hs hqe isoK JK fun τ =>
-      ej.symm.autCongr.injective (by rw [map_pow, map_one, hJexp])
-  have hL0J : L0 = J := eq_of_le_of_finrank_eq le_sup_left (le_antisymm
-    (LinearMap.finrank_le_finrank_of_injective (f := (inclusion (le_sup_left : L0 ≤ J)).toLinearMap)
-      (inclusion (le_sup_left : L0 ≤ J)).injective) (h0deg ▸ hJle))
-  have hLL0 : L = L0 := eq_of_le_of_finrank_eq (le_sup_right.trans hL0J.symm.le) (hLdeg.trans
-    h0deg.symm)
+  have _ := hLf; have _ := hLn; have hLKi : L ≤ Ki := adjoin_le_iff.mpr fun _ h =>
+    h.elim (· ▸ hξK) fun e => (Set.mem_singleton_iff.mp e).symm ▸ hwK _ hw
+  have hLL0 : L = L0 := x91c p hodd hs hqe isoK L0 L hL0Ki hLKi h0deg hLdeg h0exp hLexp
   let nE := InfiniteGalois.normalAutEquivQuotient ⟨U, U.isClosed_of_isOpen hUo⟩
   obtain ⟨gIso, hgIso⟩ : ∃ gIso : (E ≃ₐ[K] E) ≃* HeisenbergFp p,
       ∀ σ g0, AlgEquiv.restrictNormal g0 EM = eE.symm.autCongr σ → gIso σ = ψG g0 :=
-    ⟨(eE.symm.autCongr.trans nE.symm).trans (quotientKerEquivOfSurjective ψG hψGs),
-     fun σ g0 h => by
-      have e : nE.symm (eE.symm.autCongr σ) = QuotientGroup.mk g0 :=
-        nE.injective ((nE.apply_symm_apply _).trans h.symm)
-      exact congrArg (quotientKerEquivOfSurjective ψG hψGs) e⟩
+    ⟨(eE.symm.autCongr.trans nE.symm).trans (quotientKerEquivOfSurjective ψG hψGs), fun σ g0 h =>
+      congrArg (quotientKerEquivOfSurjective ψG hψGs)
+        (nE.injective ((nE.apply_symm_apply _).trans h.symm))⟩
   have hLE : L ≤ E := hLL0.symm ▸ fun _ ⟨x, hx, e⟩ => ⟨x, fun ⟨σ, h⟩ => hx ⟨σ, hUW h⟩, e⟩
   have _ := hEf'; have _ := hEn'; refine x96 hodd hζ1 hζnp hζϖ hξ hw E hLE gIso fun σ => ?_
   change (∀ x : E, (x : Ω) ∈ L → σ x = x) ↔ _; rw [hLL0]
