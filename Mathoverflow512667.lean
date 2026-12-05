@@ -1962,9 +1962,9 @@ private lemma x79 {p d t : ℕ} [hp : Fact p.Prime] (hodd : Odd p) (hdt : p * t 
       ((pow_dvd_pow π (by
         obtain ⟨k, hk⟩ := hodd; have h1 := hp.out.one_lt; dsimp only [r]
         clear * - hdt hk h1; subst hk; nlinarith [Nat.zero_le (k * j)])).trans
-        (pow_mul π r p ▸ pow_dvd_pow_of_dvd hz p)) using 1
-    · rw [add_assoc]
-    · ring
+        (pow_mul π r p ▸ pow_dvd_pow_of_dvd hz p))
+      using 1
+    ring
   let sq : ∀ j, {w : RK // (p : RK) * π ^ (t + 1 + j) ∣ a.1 * w ^ p - 1} :=
     Nat.rec ⟨1, by simpa only [Nat.zero_eq, add_zero, one_pow, mul_one] using ha⟩ fun j x =>
       ⟨(hnx j x.1 x.2).choose, (hnx j x.1 x.2).choose_spec.1⟩
@@ -5247,7 +5247,7 @@ private lemma x92 {g : ℕ} (hg : 2 ≤ g) :
   let emb : FreeGroup (Fin 2) →* FreeGroup (Fin (2 * g)) := lift fun l => of ⟨l.1, by omega⟩
   have hid := ext_hom ((fRet2 g).comp emb) (MonoidHom.id _) fun l => by
     dsimp only [MonoidHom.comp_apply, MonoidHom.id_apply, emb, fRet2]
-    rw [lift_apply_of, lift_apply_of, dif_pos l.2]; rfl
+    rw [lift_apply_of, lift_apply_of, dif_pos l.2]
   have hco := ext_hom (emb.comp (fRet2 g)) (fRet (2 * g)) fun j => by
     simp only [MonoidHom.comp_apply, fRet2, fRet, lift_apply_of]
     split_ifs <;> simp [emb]
@@ -5786,7 +5786,7 @@ private lemma w10 {p s n : ℕ} [hp : Fact p.Prime] (hodd : Odd p) {R : FreeProP
     simp only [← q08 _ a, map_inv, hbL, mul_inv_rev]
     rw [← map_inv, q04 (inv_mem (hcm c a)), map_inv]
   have hi (φ : W →* W ⧸ qCentral q W 2) (h : ∀ i, φ (.of i) ∈ S) (x) : φ x ∈ S :=
-    FreeGroup.induction_on (C := (φ · ∈ S)) x (by rw [map_one]; exact S.one_mem) h
+    FreeGroup.induction_on (motive := (φ · ∈ S)) x (by rw [map_one]; exact S.one_mem) h
       (fun _ h => by rw [map_inv φ]; exact S.inv_mem h)
       fun _ _ a b => by rw [map_mul]; exact S.mul_mem a b
   have hw1 : w ∈ qCentral q W 1 := (QuotientGroup.eq_one_iff _).mp
@@ -6357,7 +6357,7 @@ private lemma x78 {p s g k : ℕ} [hp : Fact p.Prime] (hg : 2 ≤ g) (hodd : Odd
        exact mul_inv_eq_one.mpr (DFunLike.congr_fun (FreeGroup.ext_hom (f := MonoidHom.id _)
          (g := (fRet2 g).comp sW) fun j => by
            dsimp only [MonoidHom.id_apply, MonoidHom.comp_apply, sW, fRet2]
-           rw [FreeGroup.lift_apply_of, FreeGroup.lift_apply_of, dif_pos j.2]; rfl) _)⟩
+           rw [FreeGroup.lift_apply_of, FreeGroup.lift_apply_of, dif_pos j.2]) _)⟩
   obtain ⟨c0, δ0, hδ0, hnf⟩ := s5_rNF hqo hg k hk w hw
   obtain ⟨u1, c1, η1, hu1, hη11, hη1, hel⟩ := x5f hqo hg hk k le_rfl (δ0 j1) (hδ0 j1)
   simp only [Nat.sub_self, pow_zero, pow_one] at hel
@@ -6641,7 +6641,7 @@ private lemma s6_stdB (p : ℕ) [hp : Fact p.Prime] (hodd : Odd p)
         (mul_inv_eq_one.mpr hw.symm)
       rw [map_mul, map_inv, ψ1.apply_symm_apply] at h1
       have he : QuotientGroup.mk (.of l) = (ψ1 (of w)).1 1 := eq_of_mul_inv_eq_one h1; rw [he]
-      exact FreeGroup.induction_on (C := fun w => (ψ1 (of w)).1 1 ∈ _) w
+      exact FreeGroup.induction_on (motive := fun w => (ψ1 (of w)).1 1 ∈ _) w
         (by rw [map_one, map_one]; exact one_mem _) (fun j => Subgroup.subset_closure ⟨j, hsq 0 j⟩)
         (fun _ h => by simp only [map_inv]; exact inv_mem h)
         fun _ _ a b => by simp only [map_mul]; exact mul_mem a b
@@ -7302,7 +7302,17 @@ private lemma s7_tKer {p q g : ℕ} [Fact p.Prime] [Fact (p ∣ q)] (hg : 2 ≤ 
     (show z ∈ (Subgroup.closure (Set.range x)).topologicalClosure from hxt.symm ▸ trivial)
   have ha1 : a = 1 := (hrt a).symm.trans (by rw [ha]; exact hz)
   exact (eq_one_iff _).mp (ha.symm.trans (ha1 ▸ map_one σ))
-
+private lemma x91b (p : ℕ) [Fact p.Prime] (ho : Odd p) {s : ℕ} (hs : 1 ≤ s) {K Ω : Type*}
+    [Field K] [Field Ω] [Algebra K Ω] {Ki : IntermediateField K Ω} [IsGalois K Ki] {q : ℕ}
+    [Fact (p ∣ q)] (hqe : q = p ^ s) (i : (Ki ≃ₐ[K] Ki) ≃ₜ* ZpSemidirect p q)
+    (F : IntermediateField K Ki) [FiniteDimensional K F] [Normal K F]
+    (he : ∀ τ : F ≃ₐ[K] F, τ ^ p = 1) : Nat.card (F ≃ₐ[K] F) ≤ p ^ 2 := by
+  subst hqe; let φ := (AlgEquiv.restrictNormalHom F).comp i.symm.toMulEquiv.toMonoidHom
+  have hk : (φ.ker : Set _) = i.symm ⁻¹' (F.fixingSubgroup : Set _) :=
+    Set.ext fun x => SetLike.ext_iff.mp F.restrictNormalHom_ker (i.symm x)
+  have hc := x82 p ho hs he φ (by rw [hk]; exact F.fixingSubgroup_isOpen.preimage i.symm.continuous)
+  rwa [MonoidHom.range_eq_top.mpr fun τ => let ⟨σ, h⟩ := AlgEquiv.restrictNormalHom_surjective Ki τ
+    ⟨i σ, (congrArg _ (i.symm_apply_apply σ)).trans h⟩, card_top] at hc
 private lemma x91 (p : ℕ) [hp : Fact p.Prime] (hodd : Odd p) {s : ℕ} (hs : 1 ≤ s)
     (K : Type*) [Field K] [CharZero K] [Algebra ℚ_[p] K] [FiniteDimensional ℚ_[p] K]
     {q : ℕ} [Fact (p ∣ q)] (hqe : q = p ^ s)
@@ -7421,9 +7431,8 @@ private lemma x91 (p : ℕ) [hp : Fact p.Prime] (hodd : Odd p) {s : ℕ} (hs : 1
         rw [nsmul_eq_mul, CharP.cast_eq_zero (ZMod p) p, zero_mul]))
   let J := L0 ⊔ L; have _ : FiniteDimensional K J := inferInstance
   have : Normal K J := @IntermediateField.normal_sup K Ω _ _ _ L0 L inferInstance inferInstance
-  have : IsGalois K J := .mk
+  have : IsGalois K J := .mk; have := Module.Free.of_divisionRing K J
   have := Module.Free.of_divisionRing K L0; have := Module.Free.of_divisionRing K L
-  have := Module.Free.of_divisionRing K J
   have hJexp (τ : J ≃ₐ[K] J) : τ ^ p = 1 := by
     have hf (F : IntermediateField K Ω) [Normal K F] (h : F ≤ J)
         (he : ∀ g : F ≃ₐ[K] F, g ^ p = 1) : F ≤ (fixedField (zpowers (τ ^ p))).map J.val :=
@@ -7447,18 +7456,10 @@ private lemma x91 (p : ℕ) [hp : Fact p.Prime] (hodd : Odd p) {s : ℕ} (hs : 1
   have : Normal K JK := .of_algEquiv ej
   have hJle : Module.finrank K J ≤ p ^ 2 := by
     rw [← IsGalois.card_aut_eq_finrank, Nat.card_congr ej.autCongr.toEquiv]
-    have hz : ∀ (q0 : ℕ) [Fact (p ∣ q0)], q0 = p ^ s → ∀ φ0 : ZpSemidirect p q0 →* (JK ≃ₐ[K] JK),
-        IsOpen (φ0.ker : Set (ZpSemidirect p q0)) → Nat.card φ0.range ≤ p ^ 2 := by
-      rintro _ _ rfl; exact x82 p hodd hs fun τ =>
-        ej.symm.autCongr.injective (by rw [map_pow, map_one, hJexp])
-    have hc := hz q hqe ((AlgEquiv.restrictNormalHom JK).comp isoK.symm.toMulEquiv.toMonoidHom)
-      ((JK.restrictNormalHom_ker ▸ JK.fixingSubgroup_isOpen).preimage isoK.symm.continuous)
-    rwa [MonoidHom.range_eq_top.mpr (fun τ => by
-      obtain ⟨σ, h⟩ := AlgEquiv.restrictNormalHom_surjective Ki τ
-      exact ⟨isoK σ, (congrArg _ (isoK.symm_apply_apply σ)).trans h⟩), card_top] at hc
+    exact x91b p hodd hs hqe isoK JK fun τ =>
+      ej.symm.autCongr.injective (by rw [map_pow, map_one, hJexp])
   have hL0J : L0 = J := eq_of_le_of_finrank_eq le_sup_left (le_antisymm
-    (LinearMap.finrank_le_finrank_of_injective
-      (f := (inclusion (le_sup_left : L0 ≤ J)).toLinearMap)
+    (LinearMap.finrank_le_finrank_of_injective (f := (inclusion (le_sup_left : L0 ≤ J)).toLinearMap)
       (inclusion (le_sup_left : L0 ≤ J)).injective) (h0deg ▸ hJle))
   have hLL0 : L = L0 := eq_of_le_of_finrank_eq (le_sup_right.trans hL0J.symm.le) (by
     have : IsGalois K L := .mk; have _ : IsGalois K (⊥ : IntermediateField K Ω) := .mk
@@ -7491,7 +7492,6 @@ private lemma x91 (p : ℕ) [hp : Fact p.Prime] (hodd : Odd p) {s : ℕ} (hs : 1
     have hE : y ∈ EM := fun ⟨u, hu⟩ => hy ⟨u, hUW hu⟩
     rw [show x = eE ⟨y, hE⟩ from Subtype.ext hey.symm]
     exact Subtype.ext ((ha ⟨y, hE⟩).trans (congrArg (·.1) (hy ⟨g0, (eq_one_iff _).mpr hc⟩)))⟩
-
 /-- Arithmetic uniformizer characterization of equivariant Demushkin bases of `Gal(K(p)/K)`. -/
 theorem arithmetic_demushkin_uniformizer_iff (p : ℕ) [hp : Fact p.Prime] (hodd : Odd p)
     (K : Type*) [Field K] [Algebra ℚ_[p] K] [FiniteDimensional ℚ_[p] K]
