@@ -7252,7 +7252,7 @@ private lemma s7_tKer {p q g : ℕ} [Fact p.Prime] [Fact (p ∣ q)] (hg : 2 ≤ 
     (hxk : ∀ j : Fin (2 * g), 2 ≤ j.1 → π (x j) = 1) : (((Subgroup.normalClosure (Set.range fun
       i : Fin (2 * g - 2) => x ⟨i.1 + 2, by omega⟩)).topologicalClosure : Subgroup _) : Set _) =
       (π.ker : Set (DemushkinGroup p q g)) := by
-  have h0g : 0 < 2 * g := by omega; have h1g : 1 < 2 * g := by omega
+  have h0g : 0 < 2 * g := (by omega); have h1g : 1 < 2 * g := by omega
   let N := (Subgroup.normalClosure (Set.range fun i : Fin (2 * g - 2) =>
     x ⟨i.1 + 2, by omega⟩)).topologicalClosure
   have : N.Normal := is_normal_topologicalClosure _
@@ -7475,8 +7475,8 @@ private lemma x91 (p : ℕ) [hp : Fact p.Prime] (hodd : Odd p) {s : ℕ} (hs : 1
   obtain ⟨gIso, hgIso⟩ : ∃ gIso : (E ≃ₐ[K] E) ≃* HeisenbergFp p,
       ∀ σ g0, AlgEquiv.restrictNormal g0 EM = eE.symm.autCongr σ → gIso σ = ψG g0 :=
     ⟨(eE.symm.autCongr.trans nE.symm).trans (quotientKerEquivOfSurjective ψG hψGs), fun σ g0 h =>
-      congrArg (quotientKerEquivOfSurjective ψG hψGs)
-        (nE.injective ((nE.apply_symm_apply _).trans h.symm))⟩
+      congrArg (quotientKerEquivOfSurjective ψG hψGs) (show nE.symm (eE.symm.autCongr σ) =
+        QuotientGroup.mk g0 from nE.injective ((nE.apply_symm_apply _).trans h.symm))⟩
   have hLE : L ≤ E := hLL0.symm ▸ fun _ ⟨x, hx, e⟩ => ⟨x, fun ⟨σ, h⟩ => hx ⟨σ, hUW h⟩, e⟩
   have _ := hEf'; have _ := hEn'; refine x96 hodd hζ1 hζnp hζϖ hξ hw E hLE gIso fun σ => ?_
   change (∀ x : E, (x : Ω) ∈ L → σ x = x) ↔ _; rw [hLL0]
