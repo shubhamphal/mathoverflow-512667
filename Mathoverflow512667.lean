@@ -7313,80 +7313,17 @@ private lemma x91b (p : ℕ) [Fact p.Prime] (ho : Odd p) {s : ℕ} (hs : 1 ≤ s
   have hc := x82 p ho hs he φ (by rw [hk]; exact F.fixingSubgroup_isOpen.preimage i.symm.continuous)
   rwa [MonoidHom.range_eq_top.mpr fun τ => let ⟨σ, h⟩ := AlgEquiv.restrictNormalHom_surjective Ki τ
     ⟨i σ, (congrArg _ (i.symm_apply_apply σ)).trans h⟩, card_top] at hc
-private lemma x91 (p : ℕ) [hp : Fact p.Prime] (hodd : Odd p) {s : ℕ} (hs : 1 ≤ s)
-    (K : Type*) [Field K] [CharZero K] [Algebra ℚ_[p] K] [FiniteDimensional ℚ_[p] K]
-    {q : ℕ} [Fact (p ∣ q)] (hqe : q = p ^ s)
-    {ζ ζ0 : K} (hζ : IsPrimitiveRoot ζ q) (hζ0p : IsPrimitiveRoot ζ0 (p ^ s))
-    (hζ0np : ∀ y : K, y ^ p ≠ ζ0) {Ω : Type*} [Field Ω] [Algebra K Ω] [IsAlgClosed Ω]
-    {ξ : Ω} (hξ : ξ ^ p = algebraMap K Ω ζ) {ϖ : K} (hϖ : IsUniformizer p K ϖ)
-    {M Ki : IntermediateField K Ω} [Normal K M] [Normal K Ki] (hkle : Ki ≤ M)
-    (hξK : ξ ∈ Ki) (hwK : ∀ w : Ω, w ^ p = algebraMap K Ω ϖ → w ∈ Ki)
-    (isoK : (Ki ≃ₐ[K] Ki) ≃ₜ* ZpSemidirect p q)
-    (ψG : (M ≃ₐ[K] M) →* HeisenbergFp p) (hψGc : Continuous ψG) (hψGs : Function.Surjective ψG)
-    (hψGk : ∀ σ : M ≃ₐ[K] M, (∀ α : M, α.1 ∈ Ki → σ α = α) → ψG σ ∈ heisenbergCenter p) :
-    ∃ y : IntermediateField.adjoin K ({ξ} : Set Ω), y ≠ 0 ∧ Algebra.norm K y = ϖ := by
-  let G := (M ≃ₐ[K] M); have : IsGalois K M := .mk; have _ : IsGalois K Ki := .mk
-  have hζs : IsPrimitiveRoot ζ (p ^ s) := hqe ▸ hζ
-  have hζ1 : IsPrimitiveRoot (ζ ^ p ^ (s - 1)) p := w0b hp.out hs hζs
-  let U := ψG.ker; have hUo : IsOpen (U : Set G) := (isOpen_discrete ({1} : Set _)).preimage hψGc
-  obtain ⟨_, hEn, hEf', hEn', _⟩ := q32 U hUo; have _ := hEn
-  set EM := fixedField U; let E := EM.map M.val; let eE := EM.equivMap M.val
-  let qZ := (mk' (heisenbergCenter p)).comp ψG
-  have h0o : IsOpen (qZ.ker : Set G) := (show (qZ.ker : Set G) =
-    ψG ⁻¹' (heisenbergCenter p : Set _) from Set.ext fun _ => eq_one_iff _) ▸
-    (isOpen_discrete _).preimage hψGc
-  obtain ⟨h0f, h0n, h0f', h0n', h0fx⟩ := q32 qZ.ker h0o
-  have _ := h0f; have _ := h0n; have _ := h0f'; have _ := h0n'
-  set L0M := fixedField qZ.ker; let L0 := L0M.map M.val; let e0 := L0M.equivMap M.val
-  have hUW : U ≤ qZ.ker := fun _ h => (eq_one_iff _).mpr ((show ψG _ = 1 from h) ▸ one_mem _)
-  have hL0Ki : L0 ≤ Ki := by
-    let inc : Ki →ₐ[K] M := inclusion hkle; let _ : Algebra Ki M := inc.toRingHom.toAlgebra
-    have : IsScalarTower K Ki M := .of_algebraMap_eq fun _ => rfl
-    rintro _ ⟨x, hx, rfl⟩
-    obtain ⟨y, _, rfl⟩ : x ∈ (⊤ : IntermediateField K Ki).map inc :=
-      InfiniteGalois.fixedField_fixingSubgroup ((⊤ : IntermediateField K Ki).map inc) ▸
-        fun ⟨σ, hσ⟩ => hx ⟨σ, (eq_one_iff _).mpr
-          (hψGk σ fun α hα => hσ ⟨_, ⟨α.1, hα⟩, trivial, rfl⟩)⟩
-    exact y.2
-  let aut0 := (InfiniteGalois.normalAutEquivQuotient ⟨qZ.ker, qZ.ker.isClosed_of_isOpen h0o⟩).symm
-  have h0deg : Module.finrank K L0 = p ^ 2 := by
-    have : IsGalois K L0M := .mk
-    have := Module.Free.of_divisionRing K L0M; have := Module.Free.of_divisionRing K L0
-    rw [← e0.toLinearEquiv.finrank_eq, ← IsGalois.card_aut_eq_finrank,
-      Nat.card_congr aut0.toEquiv,
-      Nat.card_congr (quotientKerEquivOfSurjective qZ ((mk'_surjective _).comp hψGs)).toEquiv]
-    have hm := card_mul_index (heisenbergCenter p)
-    have hc : Nat.card (heisenbergCenter p) = p := (Nat.card_congr
-      ⟨fun x => x.1.2.2, fun c => ⟨(0, 0, c), rfl, rfl⟩,
-        fun ⟨_, a, b⟩ => Subtype.ext (Prod.ext a.symm (Prod.ext b.symm rfl)), fun _ => rfl⟩).trans
-      (Nat.card_zmod p)
-    rw [pr_06, hc, index, pow_succ' p 2] at hm
-    exact Nat.eq_of_mul_eq_mul_left hp.out.pos hm
-  have h0exp (τ : L0 ≃ₐ[K] L0) : τ ^ p = 1 := (e0.symm.autCongr.trans aut0).injective (by
-    obtain ⟨σ, hσ⟩ := mk_surjective ((e0.symm.autCongr.trans aut0) τ)
-    rw [map_pow, map_one, ← hσ, ← mk_pow, eq_one_iff]; exact (eq_one_iff _).mpr
-      (by rw [map_pow, hFp_p p hodd]; exact one_mem _))
-  obtain ⟨w, hw⟩ := exists_pow_nat_eq (algebraMap K Ω ϖ) hp.out.pos
-  obtain ⟨hϖ0, hϖ1⟩ := (q14 p K ϖ).mp hϖ
-  have hζ0 := hζs.ne_zero (pow_ne_zero s hp.out.ne_zero)
-  have hζv r : q00 p K (ζ ^ r) = 0 :=
-    (mul_eq_zero.mp ((nV_pw p K (pow_ne_zero r hζ0) (p ^ s)).symm.trans
-      (by rw [← pow_mul, mul_comm, pow_mul, hζs.pow_eq_one, one_pow, nV_1]))).resolve_left
-      (by exact_mod_cast pow_ne_zero s hp.out.ne_zero)
-  have hζnp (y : K) (hy : y ^ p = ζ) : False :=
-    let ⟨k, _, hk⟩ := hζs.eq_pow_of_pow_eq_one hζ0p.pow_eq_one
-    hζ0np (y ^ k) (by rw [← pow_mul, mul_comm, pow_mul, hy, hk])
-  have hζϖ (r) (y : K) (hy : y ^ p = ζ ^ r * ϖ) : False := by
-    have hy0 : y ≠ 0 := fun h => mul_ne_zero (pow_ne_zero r hζ0) hϖ0
-      (by rw [← hy, h, zero_pow hp.out.ne_zero])
-    have hv := congrArg (q00 p K) hy
-    rw [nV_pw p K hy0, nV_m p K (pow_ne_zero r hζ0) hϖ0, hζv, zero_add, hϖ1] at hv
-    exact (Int.le_of_dvd one_pos ⟨_, hv.symm⟩).not_gt (by exact_mod_cast hp.out.one_lt)
-  let r2 : Fin 2 → Ω := ![ξ, w]
-  obtain ⟨h2f, h2n, Φ2, _⟩ := w1f hζ1 (⊥ : IntermediateField K Ω) ⊥
+private lemma x91a (p : ℕ) [hp : Fact p.Prime] {K Ω : Type*} [Field K] [CharZero K]
+    [Algebra ℚ_[p] K] [FiniteDimensional ℚ_[p] K] [Field Ω] [Algebra K Ω] {ζ ζ1 ϖ : K}
+    (hζ1 : IsPrimitiveRoot ζ1 p) (hζ0 : ζ ≠ 0) (hζv : ∀ r, q00 p K (ζ ^ r) = 0)
+    (hζnp : ∀ y : K, y ^ p ≠ ζ) (hϖ0 : ϖ ≠ 0) (hϖ1 : q00 p K ϖ = 1) {ξ w : Ω}
+    (hξ : ξ ^ p = algebraMap K Ω ζ) (hw : w ^ p = algebraMap K Ω ϖ) :
+    let L : IntermediateField K Ω := adjoin K ({ξ, w} : Set Ω)
+    FiniteDimensional K L ∧ Normal K L ∧ Module.finrank K L = p ^ 2 ∧
+      ∀ τ : L ≃ₐ[K] L, τ ^ p = 1 := by
+  let r2 : Fin 2 → Ω := ![ξ, w]; obtain ⟨h2f, h2n, Φ2, _⟩ := w1f hζ1 (⊥ : IntermediateField K Ω) ⊥
     (fun b ⟨y, hy⟩ => by
-      obtain ⟨c, hc⟩ := mem_bot.mp y.2
-      have e : c ^ p = b := (algebraMap K Ω).injective
+      obtain ⟨c, hc⟩ := mem_bot.mp y.2; have e : c ^ p = b := (algebraMap K Ω).injective
         (by rw [map_pow, hc]; exact congrArg (·.1) hy)
       exact (eq_one_iff _).mpr ⟨Units.mk0 c fun h => b.ne_zero
         (by rw [← e, h, zero_pow hp.out.ne_zero]), Units.ext e⟩)
@@ -7417,19 +7354,88 @@ private lemma x91 (p : ℕ) [hp : Fact p.Prime] (hodd : Odd p) {s : ℕ} (hs : 1
       ext i; fin_cases i <;> assumption) r2 (fun i => by fin_cases i <;> assumption)
   let L : IntermediateField K Ω := adjoin K ({ξ, w} : Set Ω)
   have hLe : L = (⊥ : IntermediateField K Ω) ⊔ adjoin K (Set.range r2) := by
-    rw [bot_sup_eq]
-    exact congrArg (adjoin K) (Set.ext fun t =>
+    rw [bot_sup_eq]; exact congrArg (adjoin K) (Set.ext fun t =>
       ⟨fun h => h.elim (⟨0, ·.symm⟩) fun e => ⟨1, (Set.mem_singleton_iff.mp e).symm⟩,
        fun ⟨i, e⟩ => by fin_cases i <;> [exact .inl e.symm; exact .inr e.symm]⟩)
-  have : FiniteDimensional K L := hLe ▸ h2f; have _ : Normal K L := hLe ▸ h2n
-  let eL := (equivOfEq hLe).autCongr.trans Φ2
-  have hLexp (τ : L ≃ₐ[K] L) : τ ^ p = 1 := eL.injective (by
+  have hLf : FiniteDimensional K L := hLe ▸ h2f; have hLn : Normal K L := hLe ▸ h2n
+  let eL := (equivOfEq hLe).autCongr.trans Φ2; refine ⟨hLf, hLn, ?_, fun τ => eL.injective (by
     rw [map_pow, map_one]; exact Prod.ext (AlgEquiv.ext fun x => let ⟨c, hc⟩ := mem_bot.mp x.2
-      (Subtype.ext hc : algebraMap K _ c = x) ▸ AlgEquiv.commutes _ c)
-      (funext fun _ => by
+      (Subtype.ext hc : algebraMap K _ c = x) ▸ AlgEquiv.commutes _ c) (funext fun _ => by
         change Multiplicative.ofAdd (p • _) = Multiplicative.ofAdd 0
-        rw [nsmul_eq_mul, CharP.cast_eq_zero (ZMod p) p, zero_mul]))
-  let J := L0 ⊔ L; have _ : FiniteDimensional K J := inferInstance
+        rw [nsmul_eq_mul, CharP.cast_eq_zero (ZMod p) p, zero_mul]))⟩
+  have : IsGalois K L := .mk; have _ : IsGalois K (⊥ : IntermediateField K Ω) := .mk
+  rw [← IsGalois.card_aut_eq_finrank, Nat.card_congr eL.toEquiv, Nat.card_prod,
+    IsGalois.card_aut_eq_finrank, IntermediateField.finrank_bot, one_mul, Nat.card_pi]
+  simp only [Nat.card_congr Multiplicative.toAdd, Nat.card_zmod, Finset.prod_const,
+    Finset.card_univ, Fintype.card_fin]
+private lemma x91 (p : ℕ) [hp : Fact p.Prime] (hodd : Odd p) {s : ℕ} (hs : 1 ≤ s)
+    (K : Type*) [Field K] [CharZero K] [Algebra ℚ_[p] K] [FiniteDimensional ℚ_[p] K]
+    {q : ℕ} [Fact (p ∣ q)] (hqe : q = p ^ s)
+    {ζ ζ0 : K} (hζ : IsPrimitiveRoot ζ q) (hζ0p : IsPrimitiveRoot ζ0 (p ^ s))
+    (hζ0np : ∀ y : K, y ^ p ≠ ζ0) {Ω : Type*} [Field Ω] [Algebra K Ω] [IsAlgClosed Ω]
+    {ξ : Ω} (hξ : ξ ^ p = algebraMap K Ω ζ) {ϖ : K} (hϖ : IsUniformizer p K ϖ)
+    {M Ki : IntermediateField K Ω} [Normal K M] [Normal K Ki] (hkle : Ki ≤ M)
+    (hξK : ξ ∈ Ki) (hwK : ∀ w : Ω, w ^ p = algebraMap K Ω ϖ → w ∈ Ki)
+    (isoK : (Ki ≃ₐ[K] Ki) ≃ₜ* ZpSemidirect p q)
+    (ψG : (M ≃ₐ[K] M) →* HeisenbergFp p) (hψGc : Continuous ψG) (hψGs : Function.Surjective ψG)
+    (hψGk : ∀ σ : M ≃ₐ[K] M, (∀ α : M, α.1 ∈ Ki → σ α = α) → ψG σ ∈ heisenbergCenter p) :
+    ∃ y : IntermediateField.adjoin K ({ξ} : Set Ω), y ≠ 0 ∧ Algebra.norm K y = ϖ := by
+  let G := (M ≃ₐ[K] M); have : IsGalois K M := .mk; have _ : IsGalois K Ki := .mk
+  have hζs : IsPrimitiveRoot ζ (p ^ s) := hqe ▸ hζ
+  have hζ1 : IsPrimitiveRoot (ζ ^ p ^ (s - 1)) p := w0b hp.out hs hζs
+  let U := ψG.ker; have hUo : IsOpen (U : Set G) := (isOpen_discrete ({1} : Set _)).preimage hψGc
+  obtain ⟨_, hEn, hEf', hEn', _⟩ := q32 U hUo; have _ := hEn
+  set EM := fixedField U; let E := EM.map M.val; let eE := EM.equivMap M.val
+  let qZ := (mk' (heisenbergCenter p)).comp ψG
+  have h0o : IsOpen (qZ.ker : Set G) := (show (qZ.ker : Set G) =
+    ψG ⁻¹' (heisenbergCenter p : Set _) from Set.ext fun _ => eq_one_iff _) ▸
+    (isOpen_discrete _).preimage hψGc
+  obtain ⟨h0f, h0n, h0f', h0n', h0fx⟩ := q32 qZ.ker h0o
+  have _ := h0f; have _ := h0n; have _ := h0f'; have _ := h0n'
+  set L0M := fixedField qZ.ker; let L0 := L0M.map M.val; let e0 := L0M.equivMap M.val
+  have hUW : U ≤ qZ.ker := fun _ h => (eq_one_iff _).mpr ((show ψG _ = 1 from h) ▸ one_mem _)
+  have hL0Ki : L0 ≤ Ki := by
+    let inc : Ki →ₐ[K] M := inclusion hkle; let _ : Algebra Ki M := inc.toRingHom.toAlgebra
+    have : IsScalarTower K Ki M := .of_algebraMap_eq fun _ => rfl; rintro _ ⟨x, hx, rfl⟩
+    obtain ⟨y, _, rfl⟩ : x ∈ (⊤ : IntermediateField K Ki).map inc :=
+      InfiniteGalois.fixedField_fixingSubgroup ((⊤ : IntermediateField K Ki).map inc) ▸
+        fun ⟨σ, hσ⟩ => hx ⟨σ, (eq_one_iff _).mpr
+          (hψGk σ fun α hα => hσ ⟨_, ⟨α.1, hα⟩, trivial, rfl⟩)⟩
+    exact y.2
+  let aut0 := (InfiniteGalois.normalAutEquivQuotient ⟨qZ.ker, qZ.ker.isClosed_of_isOpen h0o⟩).symm
+  have h0deg : Module.finrank K L0 = p ^ 2 := by
+    have : IsGalois K L0M := .mk
+    have := Module.Free.of_divisionRing K L0M; have := Module.Free.of_divisionRing K L0
+    rw [← e0.toLinearEquiv.finrank_eq, ← IsGalois.card_aut_eq_finrank, Nat.card_congr aut0.toEquiv,
+      Nat.card_congr (quotientKerEquivOfSurjective qZ ((mk'_surjective _).comp hψGs)).toEquiv]
+    have hm := card_mul_index (heisenbergCenter p)
+    have hc : Nat.card (heisenbergCenter p) = p := (Nat.card_congr
+      ⟨fun x => x.1.2.2, fun c => ⟨(0, 0, c), rfl, rfl⟩,
+        fun ⟨_, a, b⟩ => Subtype.ext (Prod.ext a.symm (Prod.ext b.symm rfl)), fun _ => rfl⟩).trans
+      (Nat.card_zmod p)
+    rw [pr_06, hc, index, pow_succ' p 2] at hm; exact Nat.eq_of_mul_eq_mul_left hp.out.pos hm
+  have h0exp (τ : L0 ≃ₐ[K] L0) : τ ^ p = 1 := (e0.symm.autCongr.trans aut0).injective (by
+    obtain ⟨σ, hσ⟩ := mk_surjective ((e0.symm.autCongr.trans aut0) τ)
+    rw [map_pow, map_one, ← hσ, ← mk_pow, eq_one_iff]; exact (eq_one_iff _).mpr
+      (by rw [map_pow, hFp_p p hodd]; exact one_mem _))
+  obtain ⟨w, hw⟩ := exists_pow_nat_eq (algebraMap K Ω ϖ) hp.out.pos
+  obtain ⟨hϖ0, hϖ1⟩ := (q14 p K ϖ).mp hϖ; have hζ0 := hζs.ne_zero (pow_ne_zero s hp.out.ne_zero)
+  have hζv r : q00 p K (ζ ^ r) = 0 :=
+    (mul_eq_zero.mp ((nV_pw p K (pow_ne_zero r hζ0) (p ^ s)).symm.trans
+      (by rw [← pow_mul, mul_comm, pow_mul, hζs.pow_eq_one, one_pow, nV_1]))).resolve_left
+      (by exact_mod_cast pow_ne_zero s hp.out.ne_zero)
+  have hζnp (y : K) (hy : y ^ p = ζ) : False :=
+    let ⟨k, _, hk⟩ := hζs.eq_pow_of_pow_eq_one hζ0p.pow_eq_one
+    hζ0np (y ^ k) (by rw [← pow_mul, mul_comm, pow_mul, hy, hk])
+  have hζϖ (r) (y : K) (hy : y ^ p = ζ ^ r * ϖ) : False := by
+    have hy0 : y ≠ 0 := fun h => mul_ne_zero (pow_ne_zero r hζ0) hϖ0
+      (by rw [← hy, h, zero_pow hp.out.ne_zero])
+    have hv := congrArg (q00 p K) hy
+    rw [nV_pw p K hy0, nV_m p K (pow_ne_zero r hζ0) hϖ0, hζv, zero_add, hϖ1] at hv
+    exact (Int.le_of_dvd one_pos ⟨_, hv.symm⟩).not_gt (by exact_mod_cast hp.out.one_lt)
+  let L : IntermediateField K Ω := adjoin K ({ξ, w} : Set Ω)
+  obtain ⟨hLf, hLn, hLdeg, hLexp⟩ := x91a p hζ1 hζ0 hζv hζnp hϖ0 hϖ1 hξ hw
+  have _ := hLf; have _ := hLn; let J := L0 ⊔ L; have _ : FiniteDimensional K J := inferInstance
   have : Normal K J := @IntermediateField.normal_sup K Ω _ _ _ L0 L inferInstance inferInstance
   have : IsGalois K J := .mk; have := Module.Free.of_divisionRing K J
   have := Module.Free.of_divisionRing K L0; have := Module.Free.of_divisionRing K L
@@ -7447,8 +7453,8 @@ private lemma x91 (p : ℕ) [hp : Fact p.Prime] (hodd : Odd p) {s : ℕ} (hs : 1
     refine AlgEquiv.ext fun x => ?_
     obtain ⟨_, hy, e⟩ := sup_le (hf L0 le_sup_left h0exp) (hf L le_sup_right hLexp) x.2
     exact Subtype.ext e ▸ hy ⟨τ ^ p, mem_zpowers _⟩
-  have hJKi : J ≤ Ki := sup_le hL0Ki (adjoin_le_iff.mpr (by
-    rintro _ (rfl | h); exacts [hξK, (Set.mem_singleton_iff.mp h).symm ▸ hwK _ hw]))
+  have hJKi : J ≤ Ki := sup_le hL0Ki (adjoin_le_iff.mpr fun _ h =>
+    h.elim (· ▸ hξK) fun e => (Set.mem_singleton_iff.mp e).symm ▸ hwK _ hw)
   let JK := (⊤ : IntermediateField K J).map (inclusion hJKi)
   let ej := IntermediateField.topEquiv.symm.trans ((⊤ : IntermediateField K J).equivMap
     (inclusion hJKi))
@@ -7461,12 +7467,8 @@ private lemma x91 (p : ℕ) [hp : Fact p.Prime] (hodd : Odd p) {s : ℕ} (hs : 1
   have hL0J : L0 = J := eq_of_le_of_finrank_eq le_sup_left (le_antisymm
     (LinearMap.finrank_le_finrank_of_injective (f := (inclusion (le_sup_left : L0 ≤ J)).toLinearMap)
       (inclusion (le_sup_left : L0 ≤ J)).injective) (h0deg ▸ hJle))
-  have hLL0 : L = L0 := eq_of_le_of_finrank_eq (le_sup_right.trans hL0J.symm.le) (by
-    have : IsGalois K L := .mk; have _ : IsGalois K (⊥ : IntermediateField K Ω) := .mk
-    rw [h0deg, ← IsGalois.card_aut_eq_finrank, Nat.card_congr eL.toEquiv, Nat.card_prod,
-      IsGalois.card_aut_eq_finrank, IntermediateField.finrank_bot, one_mul, Nat.card_pi]
-    simp only [Nat.card_congr Multiplicative.toAdd, Nat.card_zmod, Finset.prod_const,
-      Finset.card_univ, Fintype.card_fin])
+  have hLL0 : L = L0 := eq_of_le_of_finrank_eq (le_sup_right.trans hL0J.symm.le) (hLdeg.trans
+    h0deg.symm)
   let nE := InfiniteGalois.normalAutEquivQuotient ⟨U, U.isClosed_of_isOpen hUo⟩
   obtain ⟨gIso, hgIso⟩ : ∃ gIso : (E ≃ₐ[K] E) ≃* HeisenbergFp p,
       ∀ σ g0, AlgEquiv.restrictNormal g0 EM = eE.symm.autCongr σ → gIso σ = ψG g0 :=
@@ -7476,16 +7478,14 @@ private lemma x91 (p : ℕ) [hp : Fact p.Prime] (hodd : Odd p) {s : ℕ} (hs : 1
         nE.injective ((nE.apply_symm_apply _).trans h.symm)
       exact congrArg (quotientKerEquivOfSurjective ψG hψGs) e⟩
   have hLE : L ≤ E := hLL0.symm ▸ fun _ ⟨x, hx, e⟩ => ⟨x, fun ⟨σ, h⟩ => hx ⟨σ, hUW h⟩, e⟩
-  have _ := hEf'; have _ := hEn'
-  refine x96 hodd hζ1 hζnp hζϖ hξ hw E hLE gIso fun σ => ?_
+  have _ := hEf'; have _ := hEn'; refine x96 hodd hζ1 hζnp hζϖ hξ hw E hLE gIso fun σ => ?_
   change (∀ x : E, (x : Ω) ∈ L → σ x = x) ↔ _; rw [hLL0]
   obtain ⟨g0, hg0⟩ := AlgEquiv.restrictNormalHom_surjective M (eE.symm.autCongr σ)
   have ha (x : EM) : (σ (eE x) : Ω) = (g0 x.1 : Ω) :=
     (congrArg (·.1) (eE.apply_symm_apply (σ (eE x)))).symm.trans
       ((congrArg (fun f : EM ≃ₐ[K] EM => ((f x : M) : Ω)) hg0.symm).trans
         (congrArg (fun a : M => (a : Ω)) (AlgEquiv.restrictNormal_commutes g0 EM x)))
-  rw [hgIso σ g0 hg0]
-  exact ⟨fun hf => (eq_one_iff _).mp (show g0 ∈ qZ.ker by
+  rw [hgIso σ g0 hg0]; exact ⟨fun hf => (eq_one_iff _).mp (show g0 ∈ qZ.ker by
     rw [← h0fx]; intro y; have hE : y.1 ∈ EM := fun ⟨u, hu⟩ => y.2 ⟨u, hUW hu⟩
     exact Subtype.ext ((ha ⟨y.1, hE⟩).symm.trans (congrArg (·.1) (hf (eE ⟨y.1, hE⟩)
       ⟨y.1, y.2, rfl⟩)))), fun hc x ⟨y, hy, hey⟩ => by
